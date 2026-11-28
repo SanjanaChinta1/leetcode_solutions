@@ -1,0 +1,36 @@
+# Problem: Two Sum II - Input Array Is Sorted
+# LeetCode: 167
+# Difficulty: Medium
+# Language: Python
+
+# Approach 1: Two Pointers
+# Time Complexity: O(n)
+# Space Complexity: O(1)
+
+class Solution:
+    def twoSum(self, numbers: list[int], target: int) -> list[int]:
+        l = 0
+        r = len(numbers) - 1
+        while l < r:
+            total = numbers[l] + numbers[r]
+            if total == target:
+                return [l + 1, r + 1]
+            elif total < target:
+                l += 1
+            else:
+                r -= 1
+        return [-1, -1]
+
+
+# Approach 2: Hash Map
+# Time Complexity: O(n)
+# Space Complexity: O(n)
+
+class Solution:
+    def twoSum(self, numbers: list[int], target: int) -> list[int]:
+        s = {}
+        for i in range(len(numbers)):
+            needed = target - numbers[i]
+            if needed in s:
+                return [s[needed] + 1, i + 1]
+            s[numbers[i]] = i
